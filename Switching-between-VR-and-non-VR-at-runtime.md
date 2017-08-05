@@ -9,7 +9,9 @@ To be able to switch between VR and non-VR at runtime in your app:
     * Reorder the SDKs:
       * If you want your app to start in VR mode, make sure **Daydream** or **Cardboard** is listed first.
       * If you want your app to start in non-VR mode, make sure **None** is listed first.
-3. To determine which VR SDKs are available at runtime on the current platform, use [VRSettings.supportedDevices](https://docs.unity3d.com/ScriptReference/VR.VRSettings-supportedDevices.html). Note:
+3. To determine which VR SDKs are available at runtime on the current platform, use [VRSettings.supportedDevices](https://docs.unity3d.com/ScriptReference/VR.VRSettings-supportedDevices.html).
+
+   Note:
    * Returned names are lowercase: `"daydream"`, `"cardboard"`
    * The **None** device is returned as the empty string: `""`
    * Returned names are those that are available from list you configured:
