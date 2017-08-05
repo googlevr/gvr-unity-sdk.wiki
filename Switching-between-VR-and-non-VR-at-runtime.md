@@ -35,10 +35,10 @@ To be able to switch between VR and non-VR at runtime in your app:
 
 5. To switch from VR mode to non-VR mode at runtime either set `VRSettings.enabled` to `false` (and leave the current VR SDK loaded so you can later just toggle it back to `true`), or load the **None** (`""`) non-VR device.
 
-   In this example, call `StartCoroutine(SwitchTo2D())` from your code:
+   In this example, call `StartCoroutine(SwitchOutOfVr())` from your code:
 
 ```C#
-    IEnumerator SwitchTo2D() {
+    IEnumerator SwitchOutOfVr() {
       VRSettings.LoadDeviceByName(""); // Empty string loads the "None" device.
 
       // Wait one frame!
@@ -51,13 +51,13 @@ To be able to switch between VR and non-VR at runtime in your app:
       ResetCameras();
     }
 
-    // Calls `ResetAspect()` on all enabled VR capable cameras to restore their non-VR (2D) configuration.
+    // Calls `ResetAspect()` on all enabled VR capable cameras to restore their non-VR configuration.
     void ResetCameras() {
       // Camera looping logic copied from GvrEditorEmulator.cs
       for (int i = 0; i < Camera.allCameras.Length; i++) {
         Camera cam = Camera.allCameras[i];
         if (cam.enabled && cam.stereoTargetEye != StereoTargetEyeMask.None) {
-          // Reset aspect ratio based on 2D screen size.
+          // Reset aspect ratio based on normal (non-VR) screen size.
           cam.ResetAspect();
           // Don't need to reset camera `fieldOfView`, since it's restored to the original value automatically.
         }
