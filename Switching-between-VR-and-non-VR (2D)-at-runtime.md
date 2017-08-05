@@ -1,0 +1,66 @@
+To be able to switch between VR and non-VR at runtime in your app:
+
+1. Enable VR support to make it *possible* for your app to use VR mode:
+
+   **Player Settings > Android/iOS > Virtual Reality Supported**
+2. In the list of VR SDKs (**Player Settings > Android/iOS > Virtual Reality SDKs**):
+    * Add **Daydream** and/or **Cardboard** as appropriate.
+    * Add **None**. This allows yours app to use non-VR mode.
+    * Reorder the SDKs:
+      * If you want your app to start in VR mode, make sure **Daydream** or **Cardboard** is listed first.
+      * If you want your app to start in non-VR mode, make sure **None** is listed first.
+3. To determine which VR SDKs are available at runtime on the current platform, use [VRSettings.supportedDevices](https://docs.unity3d.com/ScriptReference/VR.VRSettings-supportedDevices.html).
+
+   Note:
+   * Returned names are lowercase: `"daydream"`, `"cardboard"`
+   * The **None** device is returned as the empty string: `""`
+   * Returned names are those that are available from list you configured:
+
+     **Player Settings > Android/iOS > Virtual Reality SDKs**
+4. To switch from non-VR to VR mode at runtime, make sure you wait at least one frame between calling [VRSettings.LoadDeviceByName()](https://docs.unity3d.com/ScriptReference/VR.VRSettings.LoadDeviceByName.html) and setting `VRSettings.enabled` to `true`.
+
+   In this example call `StartCoroutine(SwitchToVR())` from your code:
+
+```C#
+    IEnumerator SwitchToVR() {
+        VRSettings.LoadDeviceByName("daydream"); // Or "cardboard" (both lowercase).
+
+        // Wait one frame!
+        yield return null;
+
+        // Now it's ok to enable VR mode.
+        VRSettings.enabled = true;
+    }
+```
+
+5. To switch from VR mode to non-VR mode at runtime either set `VRSettings.enabled` to `false` (and leave the current VR SDK loaded so you can later just toggle it back to `true`), or load the **None** (`""`) non-VR device.
+
+   In this example, call `StartCoroutine(SwitchTo2D())` from your code:
+
+```C#
+    IEnumerator SwitchTo2D() {
+      VRSettings.LoadDeviceByName(""); // Empty string loads the "None" device.
+
+      // Wait one frame!
+      yield return null;
+
+      // Not needed, loading the None (`""`) device automatically sets `VRSettings.enabled` to `false`.
+      // VRSettings.enabled = false;
+
+      // If you only have one camera in your scene, you can just call `Camera.main.ResetAspect()` instead.
+      ResetCameras();
+    }
+
+    // Calls `ResetAspect()` on all enabled VR capable cameras to restore their non-VR (2D) configuration.
+    void ResetCameras() {
+      // Camera looping logic copied from GvrEditorEmulator.cs
+      for (int i = 0; i < Camera.allCameras.Length; i++) {
+        Camera cam = Camera.allCameras[i];
+        if (cam.enabled && cam.stereoTargetEye != StereoTargetEyeMask.None) {
+          // Reset aspect ratio based on 2D screen size.
+          cam.ResetAspect();
+          // Don't need to reset camera `fieldOfView`, since it's restored to the original value automatically.
+        }
+      }
+    }
+```
