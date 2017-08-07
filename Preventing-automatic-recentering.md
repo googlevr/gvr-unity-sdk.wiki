@@ -7,7 +7,7 @@ Daydream's built-in behavior is designed for apps which have a natural "forward"
 
 While *controller* re-centering makes sense regardless of the type of experience, it's often desirable to prevent the built-in *headset* re-centering from happening for experiences where headset re-centering might be confusing for users. 
 
-Currently (as of 1.70.0) the best way to prevent headset re-centering for 360˚ apps (apps with a natural "forward" direction should not do this) is by adding the `GvrRecenterOnlyController` script to a game object on your scene. This script will counteract the built-in rotation adjustment by making an equal and opposite adjustment to the Daydream pointer and the parent of the camera.
+Currently (as of 1.70.0) the best way to prevent headset re-centering for 360˚ apps is by adding the `GvrRecenterOnlyController` script to a game object on your scene. This script will counteract the built-in rotation adjustment by making an equal and opposite adjustment to the Daydream pointer and the parent of the camera. Apps with a natural "forward" direction should not use this script.
 
 Developers of 360˚ apps may also be interested in the `ReorientOnLoad` script from [daydream-elements](https://github.com/googlevr/daydream-elements) which makes sure that the player is oriented in the correct direction when entering a scene regardless of the direction that they were facing at the time.
 
