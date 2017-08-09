@@ -1,4 +1,4 @@
-In Unity app code runs on the main thread. When your app performs a CPU expensive task, such as loading a complicated scene or initializing app state for a large number game objects, the UI thread may become blocked long enough that your app is unable to hit your target frame rate.
+In Unity app code runs on the main thread. When your app performs a CPU expensive task, such as loading a complicated scene or initializing app state for a large number game objects before you app starts, the main thread may become blocked long enough that your app is unable to hit your target frame rate. When this happens, users may see blank bands as display content reprojected to be visibly off screen.
 
 There are a number of techniques you can use to solve this problem, including:
 
@@ -28,5 +28,6 @@ IEnumerator Start() {
 
 * **Fade to black**. Having done your homework, you may find that there are still certain moments in your app where it's difficult maintain head tracking and hit frame rate without a lot of work. In these cases, for example, when transitioning between two levels in your game, you may choose to fade the camera to black, spend a few hundred milliseconds to do the expensive work, and then fade in the new scene.
   * There's a `ScreenFade` script (and the material and shader by the same name) in [daydream-elements](https://github.com/googlevr/daydream-elements/blob/master/Assets/DaydreamElements/Main/Scripts/Utility/ScreenFade.cs) which you can attach your main camera to provide fade in and fade out. See the `LevelSelectButton` script for example of how to use screen fade.
+  * Consider providing audio feedback (music and other sound) while the screen is faded to black, to let your users know that your app hasn't forgotten about them.
   * Note, if you do decide you need to fade to black while loading a scene, try using the non-asynchronous [LoadScene](https://docs.unity3d.com/ScriptReference/SceneManagement.SceneManager.LoadScene.html) method so that the main thread loads the level at full speed.
   * Alternatively, you may find that you can start loading the next scene (asynchronously using `LoadSceneAsync`) before fading to black, and then delaying the fade slightly using a Coroutine. This allows your app to provide feedback to the user longer (to meet performance requirement [PS-P1](https://developers.google.com/vr/distribute/daydream/performance-requirements#PS-P1)) while maintaining head tracking (to meet design requirement [UX-D2](https://developers.google.com/vr/distribute/daydream/design-requirements#UX-D2)).
