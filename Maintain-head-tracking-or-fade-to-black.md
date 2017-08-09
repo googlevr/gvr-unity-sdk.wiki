@@ -1,4 +1,4 @@
-In Unity app code runs on the main thread. When your app performs a CPU expensive task, such as loading a complicated scene or initializing app state for a large number game objects before you app starts, the main thread may become blocked long enough that your app is unable to hit your target frame rate. When this happens, users may see blank bands as display content reprojected to be visibly off screen.
+In Unity, app code runs on the main thread. When your app performs a CPU expensive task, such as loading a complicated scene or initializing app state for a large number game objects before you app starts, the main thread may become blocked long enough that your app is unable to hit your target frame rate. When this happens, users may see blank bands as display content reprojected to be visibly off screen.
 
 There are a number of techniques you can use to solve this problem, including:
 
