@@ -23,13 +23,13 @@ To be able to switch between VR and non-VR at runtime in your app:
 
 ```C#
     IEnumerator SwitchToVR() {
-        VRSettings.LoadDeviceByName("daydream"); // Or "cardboard" (both lowercase).
+      VRSettings.LoadDeviceByName("daydream"); // Or "cardboard" (both lowercase).
 
-        // Wait one frame!
-        yield return null;
+      // Wait one frame!
+      yield return null;
 
-        // Now it's ok to enable VR mode.
-        VRSettings.enabled = true;
+      // Now it's ok to enable VR mode.
+      VRSettings.enabled = true;
     }
 ```
 
