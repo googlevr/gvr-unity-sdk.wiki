@@ -50,7 +50,11 @@ To be able to switch between VR and non-VR at runtime in your app:
       // If you only have one camera in your scene, you can just call `Camera.main.ResetAspect()` instead.
       ResetCameras();
     }
+```
 
+6. Add a `ResetCameras()` method which resets transform local rotation and calls `ResetAspect()` on all enabled VR cameras:
+
+```C#
     // Calls `ResetAspect()` on all enabled VR capable cameras to restore their non-VR configuration.
     void ResetCameras() {
       // Camera looping logic copied from GvrEditorEmulator.cs
@@ -66,7 +70,7 @@ To be able to switch between VR and non-VR at runtime in your app:
       }
     }
 ```
-6. (Optional) For easy testing, automatically toggle between VR and non-VR (2D) modes:
+7. (Optional) For easy testing, automatically toggle between VR and non-VR (2D) modes:
 
 ```C#
   IEnumerator Start() {
