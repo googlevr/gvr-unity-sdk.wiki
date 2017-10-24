@@ -66,3 +66,17 @@ To be able to switch between VR and non-VR at runtime in your app:
       }
     }
 ```
+6. (Optional) For easy testing, automatically toggle between VR and non-VR (2D) modes:
+
+```C#
+  IEnumerator Start() {
+    // Every 10 seconds toggle VR mode
+    while (true) {
+      yield return new WaitForSeconds(10f);
+      yield return SwitchToVR();
+
+      yield return new WaitForSeconds(10f);
+      yield return SwitchOutOfVr();
+    }
+  }
+```
