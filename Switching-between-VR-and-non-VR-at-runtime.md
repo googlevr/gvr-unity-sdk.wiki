@@ -66,6 +66,7 @@ To be able to switch between VR and non-VR at runtime in your app:
           // Reset local position. (Only required if you change the local position while in non-VR mode.)
           cam.transform.localPosition = Vector3.zero;
           // Reset aspect ratio based on normal (non-VR) screen size.
+          // Required in certain versions of Unity, see github.com/googlevr/gvr-unity-sdk/issues/628
           cam.ResetAspect();
           // Don't need to reset camera `fieldOfView`, since it's restored to the original value automatically.
         }
