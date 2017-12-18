@@ -9,7 +9,7 @@ To be able to switch between VR and non-VR at runtime in your app:
     * Reorder the SDKs:
       * If you want your app to start in VR mode, make sure **Daydream** or **Cardboard** is listed first.
       * If you want your app to start in non-VR mode, make sure **None** is listed first.
-3. To determine which VR SDKs are available at runtime on the current platform, use [VRSettings.supportedDevices](https://docs.unity3d.com/ScriptReference/VR.VRSettings-supportedDevices.html).
+3. To determine which VR SDKs are available at runtime on the current platform, use [XRSettings.supportedDevices](https://docs.unity3d.com/ScriptReference/XR.XRSettings-supportedDevices.html).
 
    Note:
    * Returned names are lowercase: `"daydream"`, `"cardboard"`
@@ -17,35 +17,35 @@ To be able to switch between VR and non-VR at runtime in your app:
    * Returned names are those that are available from list you configured:
 
      **Player Settings > Android/iOS > Virtual Reality SDKs**
-4. To switch from non-VR to VR mode at runtime, make sure you wait at least one frame between calling [VRSettings.LoadDeviceByName()](https://docs.unity3d.com/ScriptReference/VR.VRSettings.LoadDeviceByName.html) and setting `VRSettings.enabled` to `true`.
+4. To switch from non-VR to VR mode at runtime, make sure you wait at least one frame between calling [XRSettings.LoadDeviceByName()](https://docs.unity3d.com/ScriptReference/XR.XRSettings.LoadDeviceByName.html) and setting `XRSettings.enabled` to `true`.
 
    In this example call `StartCoroutine(SwitchToVR())` from your code:
 
 ```C#
     IEnumerator SwitchToVR() {
-      VRSettings.LoadDeviceByName("daydream"); // Or "cardboard" (both lowercase).
+      XRSettings.LoadDeviceByName("daydream"); // Or "cardboard" (both lowercase).
 
       // Wait one frame!
       yield return null;
 
       // Now it's ok to enable VR mode.
-      VRSettings.enabled = true;
+      XRSettings.enabled = true;
     }
 ```
 
-5. To switch from VR mode to non-VR mode at runtime either set `VRSettings.enabled` to `false` (and leave the current VR SDK loaded so you can later just toggle it back to `true`), or load the **None** (`""`) non-VR device.
+5. To switch from VR mode to non-VR mode at runtime either set `XRSettings.enabled` to `false` (and leave the current VR SDK loaded so you can later just toggle it back to `true`), or load the **None** (`""`) non-VR device.
 
    In this example, call `StartCoroutine(SwitchOutOfVr())` from your code:
 
 ```C#
     IEnumerator SwitchOutOfVr() {
-      VRSettings.LoadDeviceByName(""); // Empty string loads the "None" device.
+      XRSettings.LoadDeviceByName(""); // Empty string loads the "None" device.
 
       // Wait one frame!
       yield return null;
 
-      // Not needed, loading the None (`""`) device automatically sets `VRSettings.enabled` to `false`.
-      // VRSettings.enabled = false;
+      // Not needed, loading the None (`""`) device automatically sets `XRSettings.enabled` to `false`.
+      // XRSettings.enabled = false;
 
       // If you only have one camera in your scene, you can just call `Camera.main.ResetAspect()` instead.
       ResetCameras();
