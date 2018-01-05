@@ -23,7 +23,14 @@ To be able to switch between VR and non-VR at runtime in your app:
 
 ```C#
     IEnumerator SwitchToVR() {
-      XRSettings.LoadDeviceByName("daydream"); // Or "cardboard" (both lowercase).
+      string desiredDevice = "daydream"; // Or "cardboard". Note, strings are lowercase.
+
+      if (UnityEngine.XR.XRSettings.loadedDeviceName == desiredDevice) {
+        // Workaround for issue # 826, VR device already loaded.
+        yield break;
+      }
+
+      XRSettings.LoadDeviceByName(desiredDevice);
 
       // Wait one frame!
       yield return null;
