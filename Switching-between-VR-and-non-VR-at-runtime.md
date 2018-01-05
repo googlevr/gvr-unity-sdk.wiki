@@ -68,13 +68,17 @@ To be able to switch between VR and non-VR at runtime in your app:
       for (int i = 0; i < Camera.allCameras.Length; i++) {
         Camera cam = Camera.allCameras[i];
         if (cam.enabled && cam.stereoTargetEye != StereoTargetEyeMask.None) {
+
           // Reset local rotation. (Only required if you change the local rotation while in non-VR mode.)
           cam.transform.localRotation = Quaternion.identity;
+
           // Reset local position. (Only required if you change the local position while in non-VR mode.)
           cam.transform.localPosition = Vector3.zero;
+
           // Reset aspect ratio based on normal (non-VR) screen size.
           // Required in certain versions of Unity, see github.com/googlevr/gvr-unity-sdk/issues/628
           cam.ResetAspect();
+
           // Don't need to reset camera `fieldOfView`, since it's restored to the original value automatically.
         }
       }
