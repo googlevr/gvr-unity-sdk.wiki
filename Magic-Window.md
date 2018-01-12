@@ -9,7 +9,7 @@ To use "Magic Window" mode:
      1. Re-enable **Player Settings > XR Settings > Virtual Reality Supported**.
 1. Use the below controller script, attached to the main camera game object, or ancestor thereof, such as a player game object.
 
-> Note, if you see laggy gyro behavior updates using this method, see if your device is affected by Unity case [912848](https://issuetracker.unity3d.com/issues/android-input-dot-gyro-is-extremely-laggy-on-specific-device-with-android-7-dot-0).
+> Note, if you see laggy gyro behavior updates using this method, see if your device is affected by Google issue [69360770](https://issuetracker.google.com/issues/69360770) (which should help address Unity case [912848](https://issuetracker.unity3d.com/issues/android-input-dot-gyro-is-extremely-laggy-on-specific-device-with-android-7-dot-0)).
 
 
 ```
