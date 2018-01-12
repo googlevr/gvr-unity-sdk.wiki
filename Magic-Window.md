@@ -53,6 +53,9 @@ public class GyroController : MonoBehaviour
     //  |/_____ x
     //
 
+    // Update `dragYawDegrees` based on user touch.
+    CheckDrag ();
+
     transform.localRotation =
         // Allow user to drag left/right to adjust direction they're facing.
         Quaternion.Euler(0f, -dragYawDegrees, 0f) *
