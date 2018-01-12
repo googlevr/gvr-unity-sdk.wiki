@@ -25,7 +25,7 @@ public class GyroController : MonoBehaviour
   float dragYawDegrees;
 
   void Start() {
-    // Make sure Gyroscope is enabled.
+    // Make sure orientation sensor is enabled.
     Input.gyro.enabled = true;
   }
 
