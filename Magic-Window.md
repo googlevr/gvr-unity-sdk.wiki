@@ -18,18 +18,17 @@ using UnityEngine.XR;
 
 // Attach this controller to the main camera, or ancestor
 // thereof, such as the player game object.
-public class GyroController : MonoBehaviour
-{
+public class GyroController : MonoBehaviour {
   // Optional, allows user to drag left/right to rotate the world.
   private const float DRAG_RATE = .2f;
   float dragYawDegrees;
 
-  void Start() {
+  void Start () {
     // Make sure orientation sensor is enabled.
     Input.gyro.enabled = true;
   }
 
-  void Update() {
+  void Update () {
     if (XRSettings.enabled) {
       // Unity takes care of updating camera transform in VR.
       return;
@@ -57,29 +56,30 @@ public class GyroController : MonoBehaviour
     CheckDrag ();
 
     transform.localRotation =
-        // Allow user to drag left/right to adjust direction they're facing.
-        Quaternion.Euler(0f, -dragYawDegrees, 0f) *
+      // Allow user to drag left/right to adjust direction they're facing.
+      Quaternion.Euler (0f, -dragYawDegrees, 0f) *
 
-        // Neutral position is phone held upright, not flat on a table.
-        Quaternion.Euler(90f, 0f, 0f) *
+      // Neutral position is phone held upright, not flat on a table.
+      Quaternion.Euler (90f, 0f, 0f) *
 
-        // Sensor reading, assuming default `Input.compensateSensors == true`.
-        Input.gyro.attitude *
+      // Sensor reading, assuming default `Input.compensateSensors == true`.
+      Input.gyro.attitude *
 
-        // So image is not upside down.
-        Quaternion.Euler(0f, 0f, 180f);
+      // So image is not upside down.
+      Quaternion.Euler (0f, 0f, 180f);
   }
 
-  void CheckDrag() {
+  void CheckDrag () {
     if (Input.touchCount != 1) {
       return;
     }
 
-    Touch touch = Input.GetTouch(0);
+    Touch touch = Input.GetTouch (0);
     if (touch.phase != TouchPhase.Moved) {
       return;
     }
 
     dragYawDegrees += touch.deltaPosition.x * DRAG_RATE;
   }
+}
 ```
