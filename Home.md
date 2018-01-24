@@ -1,4 +1,4 @@
-Wiki pages have moved:
+Wiki page content has moved to our developer documentation:
 
   https://developers.google.com/vr/develop/unity/guides/hybrid-apps
   https://developers.google.com/vr/develop/unity/guides/magic-window
