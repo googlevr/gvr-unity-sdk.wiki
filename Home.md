@@ -1,4 +1,6 @@
-Welcome to the gvr-unity-sdk wiki!
+Wiki pages have moved:
 
-
-Use the right-hand side links to access individual wiki pages.
+  https://developers.google.com/vr/develop/unity/guides/hybrid-apps
+  https://developers.google.com/vr/develop/unity/guides/magic-window
+  https://developers.google.com/vr/develop/unity/guides/maintain-head-tracking
+  https://developers.google.com/vr/develop/unity/guides/recentering
